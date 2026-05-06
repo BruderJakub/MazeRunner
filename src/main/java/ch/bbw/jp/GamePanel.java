@@ -18,7 +18,7 @@ public class GamePanel extends JPanel implements KeyListener, ActionListener {
     public GamePanel() {
         mapGen = new MapGenerator(800, 600);
 
-        player = new Player(1, 1);
+        player = new Player(mapGen.mazeWidth/2, mapGen.mazeHeight/2-1);
 
         setFocusable(true);
         addKeyListener(this);
@@ -46,16 +46,16 @@ public class GamePanel extends JPanel implements KeyListener, ActionListener {
     public void keyPressed(KeyEvent e) {
         int key = e.getKeyCode();
 
-        if (key == KeyEvent.VK_W) {
+        if (key == KeyEvent.VK_W || key == KeyEvent.VK_UP) {
             player.move(0, -1, mapGen.map); // Up
         }
-        if (key == KeyEvent.VK_S) {
+        if (key == KeyEvent.VK_S || key == KeyEvent.VK_DOWN) {
             player.move(0, 1, mapGen.map);  // Down
         }
-        if (key == KeyEvent.VK_A) {
+        if (key == KeyEvent.VK_A || key == KeyEvent.VK_LEFT) {
             player.move(-1, 0, mapGen.map); // Left
         }
-        if (key == KeyEvent.VK_D) {
+        if (key == KeyEvent.VK_D || key == KeyEvent.VK_RIGHT) {
             player.move(1, 0, mapGen.map);  // Right
         }
     }

@@ -14,8 +14,7 @@ public class Main {
         window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         window.setResizable(false);
 
-        // We add a little extra height (e.g., 635 instead of 600) to account for the window's title bar
-        window.setSize(800, 635);
+        window.setSize(814, 613);
         window.setLocationRelativeTo(null); // Centers the window on your screen
         window.setVisible(true);
     }

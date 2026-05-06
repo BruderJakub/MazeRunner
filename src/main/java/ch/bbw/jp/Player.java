@@ -1,10 +1,9 @@
 package ch.bbw.jp;
-
 import java.awt.*;
 
 public class Player {
-    public int x;
-    public int y;
+    int x;
+    int y;
 
     public Player(int startX, int startY) {
         this.x = startX;
@@ -17,7 +16,7 @@ public class Player {
 
         if (nextX >= 0 && nextX < map.length && nextY >= 0 && nextY < map[0].length) {
             // 0 = Tile, 1 = Wall
-            if (map[nextX][nextY] != 1) {
+            if (map[nextX][nextY] == 0 || map[nextX][nextY] == 2) {
                 this.x = nextX;
                 this.y = nextY;
             }
