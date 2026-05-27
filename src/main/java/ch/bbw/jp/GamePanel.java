@@ -37,8 +37,13 @@ public class GamePanel extends JPanel implements KeyListener, ActionListener {
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
 
-        mapGen.draw(g);
-        player.draw(g);
+        int screenCenterX = getWidth() / 2 / MapGenerator.TILE_SIZE;
+        int screenCenterY = getHeight() / 2 / MapGenerator.TILE_SIZE - 1;
+        int offsetX = player.x - screenCenterX;
+        int offsetY = player.y - screenCenterY;
+
+        mapGen.draw(g, offsetX, offsetY);
+        player.draw(g, offsetX, offsetY);
     }
 
     @Override
@@ -56,6 +61,12 @@ public class GamePanel extends JPanel implements KeyListener, ActionListener {
         }
         if (key == KeyEvent.VK_D || key == KeyEvent.VK_RIGHT) {
             player.move(1, 0, mapGen.map);  // Right
+        }
+        if (key == KeyEvent.VK_R) {
+            mapGen.openGates();
+        }
+        if (key == KeyEvent.VK_F) {
+            mapGen.closeGates();
         }
     }
 
