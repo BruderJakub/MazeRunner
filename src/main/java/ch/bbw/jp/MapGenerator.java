@@ -14,7 +14,7 @@ public class MapGenerator {
     public int[][] map;
 
     public MapGenerator(int screenWidth, int screenHeight) {
-        this.mazeWidth = 150;
+        this.mazeWidth = 160;
         this.mazeHeight = 120;
 
         map = new int[mazeWidth][mazeHeight];
@@ -30,15 +30,18 @@ public class MapGenerator {
             }
         }
         //crawler || maze path gen
-        Crawler crawlUp = new Crawler(75, 50, 0);
-        Crawler crawlDown = new Crawler(75, 68, 1);
-        Crawler crawlLeft = new Crawler(61, 59, 2);
-        Crawler crawlRight = new Crawler(88, 59, 3);
+        Crawler crawlUp = new Crawler(mazeWidth/2, mazeHeight/2-10, 0, mazeWidth, mazeHeight);
+        Crawler crawlDown = new Crawler(mazeWidth/2, mazeHeight/2+8, 1, mazeWidth, mazeHeight);
+        Crawler crawlLeft = new Crawler(mazeWidth/2-14, mazeHeight/2-1, 2, mazeWidth, mazeHeight);
+        Crawler crawlRight = new Crawler(mazeWidth/2+13, mazeHeight/2-1, 3, mazeWidth, mazeHeight);
+        Crawler crawlRand = new Crawler((int)(Math.random() * 160), (int)(Math.random() * 120), (int)(Math.random() * 4), mazeWidth, mazeHeight);
 
         crawlUp.crawl(map);
         crawlDown.crawl(map);
         crawlLeft.crawl(map);
         crawlRight.crawl(map);
+        crawlRand.crawl(map);
+
         //glade gen
         for (int gx = mazeWidth/2-13; gx < mazeWidth/2+13; gx++) {
             for (int gy = mazeHeight/2-9; gy < mazeHeight/2+8; gy++) {
@@ -46,10 +49,10 @@ public class MapGenerator {
             }
         }
         // gates
-        map[61][59] = gate;
-        map[88][59] = gate;
-        map[75][50] = gate;
-        map[75][68] = gate;
+        map[mazeWidth/2-14][mazeHeight/2-1] = gate;
+        map[mazeWidth/2+13][mazeHeight/2-1] = gate;
+        map[mazeWidth/2][mazeHeight/2-10] = gate;
+        map[mazeWidth/2][mazeHeight/2+8] = gate;
     }
 
     // Draw the map to the screen
@@ -59,12 +62,18 @@ public class MapGenerator {
                 if (map[x][y] == 1) {
                     g.setColor(Color.DARK_GRAY);
                     g.fillRect(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE);
-                } else if (map[x][y] == 2) {
+                }
+                else if (map[x][y] == 2) {
                     g.setColor(Color.GRAY);
-                    g.drawRect(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE);
-                } else if (map[x][y] == 3) {
+                    g.fillRect(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE);
+                }
+                else if (map[x][y] == 3) {
                     g.setColor(Color.BLUE);
-                    g.drawRect(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE);
+                    g.fillRect(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE);
+                }
+                else if (map[x][y] == 0) {
+                    g.setColor(Color.GREEN);
+                    g.fillRect(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE);
                 }
             }
         }

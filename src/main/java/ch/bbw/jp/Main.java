@@ -4,7 +4,7 @@ import javax.swing.JFrame;
 public class Main {
     public static void main(String[] args) {
         // Create the window
-        JFrame window = new JFrame("Glade Runner");
+        JFrame window = new JFrame("Maze Runner");
 
         // Create our game engine and add it to the window
         GamePanel gamePanel = new GamePanel();
@@ -14,7 +14,7 @@ public class Main {
         window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         window.setResizable(false);
 
-        window.setSize(814, 613);
+        window.setSize(814, 635);
         window.setLocationRelativeTo(null); // Centers the window on your screen
         window.setVisible(true);
     }

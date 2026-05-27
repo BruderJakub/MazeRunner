@@ -36,7 +36,6 @@ public class GamePanel extends JPanel implements KeyListener, ActionListener {
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
-        setBackground(Color.GREEN);
 
         mapGen.draw(g);
         player.draw(g);
