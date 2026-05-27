@@ -23,9 +23,9 @@ public class Player {
         }
     }
 
-    public void draw(Graphics g) {
+    public void draw(Graphics g, int offsetX, int offsetY) {
         g.setColor(Color.LIGHT_GRAY);
         int size = MapGenerator.TILE_SIZE;
-        g.fillRect(x * size, y * size, size, size);
+        g.fillRect((x - offsetX) * size, (y - offsetY) * size, size, size);
     }
 }
